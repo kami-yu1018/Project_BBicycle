@@ -4,6 +4,22 @@
 #pragma comment(lib,"d3d11.lib")
 #define DX_SAFE_RELEASE(x) {if(x){(x)->Release();(x)=nullptr;}}
 
+#include"Triangle.h"
+
+struct Shader
+{
+	Shader() {}
+	~Shader() {
+		DX_SAFE_RELEASE(pVertexShader);
+		DX_SAFE_RELEASE(pPixelShader);
+		DX_SAFE_RELEASE(pInputLayout);
+	}
+
+	ID3D11VertexShader* pVertexShader = nullptr;
+	ID3D11PixelShader* pPixelShader = nullptr;
+	ID3D11InputLayout* pInputLayout = nullptr;
+};
+
 class Renderer
 {
 public:
@@ -11,6 +27,8 @@ public:
 	~Renderer() {};
 
 	bool Initialize(HWND hWindow);
+
+	bool CompileShader(const WCHAR* vsPath, const WCHAR* psPath, Shader& outShader);
 
 	void Terminate();
 
@@ -24,6 +42,7 @@ public:
 private:
 	bool initDeviceAndSwapChain(HWND hWindow);
 	bool initBackBuffer();
+	bool initDepthStencilAndView();
 
 private:
 	//	機能レベルの配列
@@ -41,6 +60,12 @@ private:
 	//	スワップチェイン
 	IDXGISwapChain*				pSwapChain_ = nullptr;
 
+	//	震度／ステンシルテクスチャを受け取る変数
+	ID3D11Texture2D* g_pDepthStencil;
+	//	深度/ステンシルビュー
+	ID3D11DepthStencilView* g_pDepthStencilView;
+
+
 	//	描画ターゲットビュー
 	ID3D11RenderTargetView*		pRenderTargetView_ = nullptr;
 	//	ビューポート
@@ -49,5 +74,7 @@ private:
 	UINT backBufferNum_ = 3;
 	UINT screenWidth_ = 0;
 	UINT screenHeight_ = 0;
+
+	Shader DefaultShader;
 };
 
