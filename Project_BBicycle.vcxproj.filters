@@ -34,6 +34,9 @@
     <Filter Include="Source\main\poligon\shader">
       <UniqueIdentifier>{79dfe5aa-0816-4a2e-8096-80559b2c494d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\main\Cube">
+      <UniqueIdentifier>{6dcf64cd-5564-4b21-a8d2-47f7034e1290}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -66,6 +69,9 @@
     <ClInclude Include="Triangle.h">
       <Filter>Source\main\poligon</Filter>
     </ClInclude>
+    <ClInclude Include="Cube.h">
+      <Filter>Source\main\Cube</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Project_BBicycle.cpp">
@@ -85,6 +91,9 @@
     </ClCompile>
     <ClCompile Include="Triangle.cpp">
       <Filter>Source\main\poligon</Filter>
+    </ClCompile>
+    <ClCompile Include="Cube.cpp">
+      <Filter>Source\main\Cube</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
