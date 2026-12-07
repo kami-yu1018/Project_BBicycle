@@ -116,5 +116,8 @@
     <FxCompile Include="PixelShader.hlsl">
       <Filter>Source\main\poligon\shader</Filter>
     </FxCompile>
+    <FxCompile Include="structBffer.hlsl">
+      <Filter>Source\main\Cube</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>
