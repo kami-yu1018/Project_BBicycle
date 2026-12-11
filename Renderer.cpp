@@ -303,3 +303,53 @@ void Renderer::Terminate()
 	DX_SAFE_RELEASE(pImmediateContext_);
 	DX_SAFE_RELEASE(pD3DDevice_);
 }
+
+#include<d3dcompiler.h>
+
+bool Renderer :: CompileShader(const WCHAR* vsPath, const WCHAR* psPath, Shader& outShader)
+{
+	HRESULT hr;
+	
+	//	頂点シェーダのコードをコンパイル
+	hr = D3DCompileFromFile(
+		L"structBuffer.hlsl",
+		NULL,
+		NULL,
+		"main",
+		"vs_4_0",
+		D3D10_SHADER_ENABLE_STRICTNESS,
+		0,
+		&pBlobVS,
+		NULL);
+
+	if (FAILED(hr))	return false;
+
+	//	ジオメトリシェーダのコードをコンパイル
+	hr = D3DCompileFromFile(
+		L"structBuffer.hlsl",
+		NULL,
+		NULL,
+		"main",
+		"gs_4_0",
+		D3D10_SHADER_ENABLE_STRICTNESS,
+		0,
+		&pBlobGS,
+		NULL);
+
+	if (FAILED(hr))return false;
+
+
+	//	ピクセルシェーダのコードをコンパイル
+	hr = D3DCompileFromFile(
+		L"structBuffer.hlsl",
+		NULL,
+		NULL,
+		"main",
+		"ps_4_0",
+		D3D10_SHADER_ENABLE_STRICTNESS,
+		0,
+		&pBlobPS,
+		NULL);
+
+	if (FAILED(hr))return false;
+}
