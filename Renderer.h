@@ -77,10 +77,5 @@ private:
 
 	Shader DefaultShader;
 
-	ID3DBlob* pBlobVS = NULL;	//	頂点シェーダ
-	ID3DBlob* pBlobGS = NULL;	//	ジオメトリシェーダ
-	ID3DBlob* pBlobPS = NULL;	//	ピクセルシェーダ
-	//	各シェーダのコードをコンパイル
-	bool CompileShader(const WCHAR* vsPath, const WCHAR* psPath, Shader& outShader);
 };
 
