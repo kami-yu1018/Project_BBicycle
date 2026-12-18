@@ -39,6 +39,9 @@ public:
 	ID3D11Device* GetDevice() { return pD3DDevice_; }
 	ID3D11DeviceContext* GetDeviceContext() { return pImmediateContext_; }
 
+	UINT GetScreenWidth() { return screenWidth_; }
+	UINT GetScreenHeight() { return screenHeight_; }
+
 private:
 	bool initDeviceAndSwapChain(HWND hWindow);
 	bool initBackBuffer();
